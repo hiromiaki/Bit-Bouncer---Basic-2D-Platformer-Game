@@ -1,0 +1,40 @@
+[gd_scene load_steps=5 format=2]
+
+[ext_resource path="res://assets/monochrome_tilemap_transparent_packed.png" type="Texture" id=1]
+[ext_resource path="res://src/Objects/FlagPole.gd" type="Script" id=2]
+[ext_resource path="res://assets/sound/smb_flagpole.wav" type="AudioStream" id=3]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 2, 43.5 )
+
+[node name="FlagPole" type="Node2D"]
+script = ExtResource( 2 )
+
+[node name="pole" type="Sprite" parent="."]
+position = Vector2( 1, -60.375 )
+scale = Vector2( 0.571429, 5.67857 )
+texture = ExtResource( 1 )
+region_enabled = true
+region_rect = Rect2( 147.995, 250.219, 7.88669, 21.5091 )
+
+[node name="flag" type="Sprite" parent="."]
+position = Vector2( 1, -120 )
+rotation = 1.56826
+scale = Vector2( 2.6583, 2.37011 )
+texture = ExtResource( 1 )
+centered = false
+region_enabled = true
+region_rect = Rect2( 95.9785, 127.079, 8.91335, 12.6016 )
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2( 1, -73.5 )
+shape = SubResource( 1 )
+
+[node name="Tween" type="Tween" parent="."]
+
+[node name="slide-sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource( 3 )
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_body_entered"]
